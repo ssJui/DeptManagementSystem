@@ -1,9 +1,5 @@
 const db = require('../config/db');
 
-/**
- * Fetch all available course sections along with course details and faculty names
- * GET /api/courses/available
- */
 exports.getAllAvailableSections = async (req, res) => {
   try {
     const query = `
@@ -36,14 +32,9 @@ exports.getAllAvailableSections = async (req, res) => {
   }
 };
 
-/**
- * Enroll a student into a specific course section
- * POST /api/courses/enroll
- */
 exports.enrollInSection = async (req, res) => {
   const { student_id, section_id } = req.body;
 
-  // 1. Input Validation
   if (!student_id || !section_id) {
     return res.status(400).json({ 
       message: 'Missing required fields: student_id and section_id.' 
@@ -51,7 +42,7 @@ exports.enrollInSection = async (req, res) => {
   }
 
   try {
-    // 2. Verify if the section actually exists
+    
     const [sectionExists] = await db.query(
       'SELECT course_id, faculty_id, room_number, day_of_week, time_slot, semester_code, capacity FROM sections WHERE id = ?', 
       [section_id]
@@ -61,7 +52,6 @@ exports.enrollInSection = async (req, res) => {
     }
     const { course_id, day_of_week, time_slot, semester_code, capacity } = sectionExists[0];
 
-    // 3. Check if the student is already registered for this exact section
     const checkQuery = 'SELECT id FROM enrollments WHERE student_id = ? AND section_id = ?';
     const [existing] = await db.query(checkQuery, [student_id, section_id]);
     if (existing.length > 0) {
@@ -70,7 +60,6 @@ exports.enrollInSection = async (req, res) => {
       });
     }
 
-    // 4. CAPACITY CONSTRAINT CHECK
     const [enrollmentCountQuery] = await db.query(
       'SELECT COUNT(*) AS count FROM enrollments WHERE section_id = ?', 
       [section_id]
@@ -82,7 +71,6 @@ exports.enrollInSection = async (req, res) => {
       });
     }
 
-    // 5. PREREQUISITE REQUIREMENT CHECK
     const [courseQuery] = await db.query(
       'SELECT prerequisite_id FROM courses WHERE id = ?', 
       [course_id]
@@ -108,7 +96,6 @@ exports.enrollInSection = async (req, res) => {
       }
     }
 
-    // 6. SCHEDULE OVERLAP/CONFLICT CHECK
     const checkConflictQuery = `
       SELECT s.id, c.course_code 
       FROM enrollments e
@@ -126,7 +113,6 @@ exports.enrollInSection = async (req, res) => {
       });
     }
 
-    // 7. Insert the enrollment record into the junction table
     const insertQuery = 'INSERT INTO enrollments (student_id, section_id) VALUES (?, ?)';
     await db.query(insertQuery, [student_id, section_id]);
 
@@ -148,7 +134,6 @@ exports.enrollInSection = async (req, res) => {
   }
 };
 
-// Drop a course enrollment
 exports.dropSection = async (req, res) => {
   const { student_id, section_id } = req.body;
   if (!student_id || !section_id) {
@@ -164,7 +149,6 @@ exports.dropSection = async (req, res) => {
   }
 };
 
-// Get personal schedule weekly routine for student
 exports.getStudentSchedule = async (req, res) => {
   const { student_id } = req.params;
   try {
@@ -186,7 +170,6 @@ exports.getStudentSchedule = async (req, res) => {
   }
 };
 
-// Get academic history / transcript for student
 exports.getStudentTranscript = async (req, res) => {
   const { student_id } = req.params;
   try {
@@ -232,7 +215,6 @@ exports.getStudentTranscript = async (req, res) => {
   }
 };
 
-// Get all sections taught by a specific faculty member
 exports.getFacultySections = async (req, res) => {
   const { faculty_id } = req.params;
   try {
@@ -249,7 +231,6 @@ exports.getFacultySections = async (req, res) => {
   }
 };
 
-// Get all enrolled students and their grades for a specific section
 exports.getSectionRoster = async (req, res) => {
   const { section_id } = req.params;
   try {
@@ -266,7 +247,6 @@ exports.getSectionRoster = async (req, res) => {
   }
 };
 
-// Update grades for a student enrollment record
 exports.updateGrates = async (req, res) => {
   const { enrollment_id, mid_marks, final_marks } = req.body;
   
@@ -287,7 +267,6 @@ exports.updateGrates = async (req, res) => {
   }
 };
 
-// Record/Submit attendance checklist for a section
 exports.submitAttendance = async (req, res) => {
   const { section_id, date, records } = req.body;
   if (!section_id || !date || !records || !Array.isArray(records)) {
@@ -317,7 +296,6 @@ exports.submitAttendance = async (req, res) => {
   }
 };
 
-// Fetch section attendance records summarized per student
 exports.getAttendanceReport = async (req, res) => {
   const { section_id } = req.params;
   try {
@@ -347,7 +325,7 @@ exports.getAttendanceReport = async (req, res) => {
   }
 };
 
-// Fetch class marks averages, high/low limits, and grade frequencies
+
 exports.getSectionAnalytics = async (req, res) => {
   const { section_id } = req.params;
   try {

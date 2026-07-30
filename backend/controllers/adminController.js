@@ -1,10 +1,6 @@
 const db = require('../config/db');
 const bcrypt = require('bcryptjs');
 
-/**
- * Compiles comprehensive analytics and metrics for the Admin Dashboard
- * GET /api/admin/stats
- */
 exports.getDashboardStats = async (req, res) => {
   try {
     const statsQuery = `
@@ -48,10 +44,6 @@ exports.getDashboardStats = async (req, res) => {
     });
   }
 };
-
-// ==========================================
-// STUDENT CRUD OPERATIONS
-// ==========================================
 
 exports.getStudents = async (req, res) => {
   try {
@@ -153,10 +145,6 @@ exports.deleteStudent = async (req, res) => {
   }
 };
 
-// ==========================================
-// FACULTY CRUD OPERATIONS
-// ==========================================
-
 exports.getFaculty = async (req, res) => {
   try {
     const query = `
@@ -184,7 +172,7 @@ exports.createFaculty = async (req, res) => {
   await conn.beginTransaction();
 
   try {
-    // Check if email already exists
+    
     const [exists] = await conn.query('SELECT id FROM users WHERE email = ?', [email]);
     if (exists.length > 0) {
       await conn.rollback();
@@ -256,10 +244,6 @@ exports.deleteFaculty = async (req, res) => {
   }
 };
 
-// ==========================================
-// COURSE CRUD OPERATIONS
-// ==========================================
-
 exports.getCourses = async (req, res) => {
   try {
     const query = `
@@ -325,10 +309,6 @@ exports.deleteCourse = async (req, res) => {
   }
 };
 
-// ==========================================
-// ROUTINE/SECTION CRUD OPERATIONS
-// ==========================================
-
 exports.getSections = async (req, res) => {
   try {
     const query = `
@@ -354,7 +334,7 @@ exports.createSection = async (req, res) => {
   }
 
   try {
-    // 1. Conflict detection: Check room availability
+    
     const [roomConflict] = await db.query(
       'SELECT id FROM sections WHERE room_number = ? AND day_of_week = ? AND time_slot = ? AND semester_code = ?',
       [room_number, day_of_week, time_slot, semester_code]
@@ -363,7 +343,6 @@ exports.createSection = async (req, res) => {
       return res.status(400).json({ message: 'Schedule conflict: This room is already booked at the specified day and time slot.' });
     }
 
-    // 2. Conflict detection: Check instructor availability
     const [facultyConflict] = await db.query(
       'SELECT id FROM sections WHERE faculty_id = ? AND day_of_week = ? AND time_slot = ? AND semester_code = ?',
       [faculty_id, day_of_week, time_slot, semester_code]
@@ -372,7 +351,6 @@ exports.createSection = async (req, res) => {
       return res.status(400).json({ message: 'Schedule conflict: The selected faculty advisor is already teaching another section at this day and time slot.' });
     }
 
-    // 3. Insert section
     const [result] = await db.query(
       'INSERT INTO sections (course_id, faculty_id, semester_code, room_number, day_of_week, time_slot) VALUES (?, ?, ?, ?, ?, ?)',
       [course_id, faculty_id, semester_code, room_number, day_of_week, time_slot]
@@ -393,7 +371,7 @@ exports.updateSection = async (req, res) => {
   }
 
   try {
-    // 1. Check room conflict (excluding current section)
+    
     const [roomConflict] = await db.query(
       'SELECT id FROM sections WHERE room_number = ? AND day_of_week = ? AND time_slot = ? AND semester_code = ? AND id != ?',
       [room_number, day_of_week, time_slot, semester_code, id]
@@ -402,7 +380,6 @@ exports.updateSection = async (req, res) => {
       return res.status(400).json({ message: 'Schedule conflict: This room is already booked at the specified day and time slot.' });
     }
 
-    // 2. Check instructor conflict (excluding current section)
     const [facultyConflict] = await db.query(
       'SELECT id FROM sections WHERE faculty_id = ? AND day_of_week = ? AND time_slot = ? AND semester_code = ? AND id != ?',
       [faculty_id, day_of_week, time_slot, semester_code, id]
@@ -411,7 +388,6 @@ exports.updateSection = async (req, res) => {
       return res.status(400).json({ message: 'Schedule conflict: The selected faculty advisor is already teaching another section at this day and time slot.' });
     }
 
-    // 3. Update section
     await db.query(
       'UPDATE sections SET course_id = ?, faculty_id = ?, semester_code = ?, room_number = ?, day_of_week = ?, time_slot = ? WHERE id = ?',
       [course_id, faculty_id, semester_code, room_number, day_of_week, time_slot, id]

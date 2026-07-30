@@ -1,19 +1,16 @@
 import './index.css';
 
-// ========================================================
-// CORE APPLICATION STATE
-// ========================================================
+
 let state = {
   user: JSON.parse(localStorage.getItem('user')) || null,
-  activeTab: 'overview', // 'overview', 'students', 'faculty', 'courses', 'sections' (Admin)
-  activeStudentTab: 'register', // 'register', 'schedule', 'transcript' (Student)
-  activeSubTab: 'grades', // 'grades', 'attendance', 'analytics' (Faculty)
+  activeTab: 'overview', 
+  activeStudentTab: 'register', 
+  activeSubTab: 'grades', 
   toast: { text: '', isError: false },
-  selectedSection: '', // (Faculty class selector)
-  attendanceDate: new Date().toISOString().split('T')[0], // (Faculty attendance date)
-  viewAttendanceLog: false, // Toggle logs vs checklist (Faculty)
+  selectedSection: '', 
+  attendanceDate: new Date().toISOString().split('T')[0], 
+  viewAttendanceLog: false, 
   
-  // Cache lists
   students: [],
   faculty: [],
   courses: [],
@@ -24,16 +21,11 @@ let state = {
   attendanceReport: { totalSessions: 0, records: [] },
   analytics: { metrics: { class_average: 0, class_high: 0, class_low: 0, enrolled_count: 0 }, distribution: { A: 0, B: 0, C: 0, F: 0 } },
   
-  // Search parameters
   searchQuery: '',
   
-  // Modal tracking
-  modal: { open: false, type: '', data: null } // type: 'students'|'faculty'|'courses'|'sections', data: null for Add or item object for Edit
+  modal: { open: false, type: '', data: null } 
 };
 
-// ========================================================
-// NATIVE HTTP FETCH CLIENT
-// ========================================================
 async function apiFetch(endpoint, options = {}) {
   const token = localStorage.getItem('token');
   const headers = {
@@ -60,9 +52,6 @@ async function apiFetch(endpoint, options = {}) {
   return response.json();
 }
 
-// ========================================================
-// TOAST NOTIFICATIONS RENDERER
-// ========================================================
 function showToast(text, isError = false) {
   state.toast = { text, isError };
   renderToast();
@@ -98,9 +87,6 @@ function renderToast() {
   toastEl.innerText = state.toast.text;
 }
 
-// ========================================================
-// SHARED UI ELEMENT BUILDERS
-// ========================================================
 function renderHeader() {
   const header = document.createElement('header');
   header.className = 'topbar';
@@ -128,7 +114,6 @@ function renderHeader() {
   return header;
 }
 
-// SVG Icons Lookup helper
 const svgIcons = {
   overview: `<svg class="sidebar-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" /></svg>`,
   students: `<svg class="sidebar-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>`,
@@ -138,9 +123,7 @@ const svgIcons = {
   statsGraph: `<svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>`
 };
 
-// ========================================================
-// LOGIN VIEW RENDERER
-// ========================================================
+
 function renderLogin() {
   const root = document.getElementById('root');
   
@@ -191,7 +174,6 @@ function renderLogin() {
 
   root.appendChild(container);
 
-  // Form submit handler
   document.getElementById('login-form').onsubmit = async (e) => {
     e.preventDefault();
     const email = document.getElementById('login-email').value;
@@ -214,7 +196,6 @@ function renderLogin() {
       
       state.user = response.user;
       
-      // Reset view tabs
       state.activeTab = 'overview';
       state.activeStudentTab = 'register';
       state.activeSubTab = 'grades';
@@ -230,14 +211,11 @@ function renderLogin() {
   };
 }
 
-// ========================================================
-// ADMIN DASHBOARD VIEW RENDERERS
-// ========================================================
+
 function renderAdminLayout() {
   const container = document.createElement('div');
   container.className = 'dashboard-layout';
 
-  // 1. Sidebar element
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
   
@@ -288,14 +266,13 @@ function renderAdminLayout() {
   container.appendChild(sidebar);
   container.appendChild(main);
 
-  // Load content
   loadAdminContent(contentDiv);
 
   return container;
 }
 
 async function loadAdminContent(contentDiv) {
-  // Title bar
+  
   const headerBar = document.createElement('div');
   headerBar.className = 'flex justify-between items-center';
   headerBar.style.marginBottom = '2rem';
@@ -326,7 +303,6 @@ async function loadAdminContent(contentDiv) {
 
   contentDiv.appendChild(headerBar);
 
-  // Load Tab Specific components
   const body = document.createElement('div');
   contentDiv.appendChild(body);
 
@@ -1112,9 +1088,7 @@ async function deleteCRUDItem(id) {
   }
 }
 
-// ========================================================
-// STUDENT DASHBOARD VIEW RENDERERS
-// ========================================================
+
 function renderStudentLayout() {
   const container = document.createElement('div');
   container.className = 'dashboard-layout';
@@ -1129,7 +1103,6 @@ function renderStudentLayout() {
   mainArea.style.flexDirection = 'column';
   mainArea.style.overflowY = 'auto';
   
-  // Banner / Tab Bar
   const topBar = document.createElement('div');
   topBar.className = 'flex justify-between items-center';
   topBar.style.marginBottom = '2rem';
@@ -1488,9 +1461,6 @@ function buildStudentTranscriptView() {
   return wrapper;
 }
 
-// ========================================================
-// FACULTY DASHBOARD VIEW RENDERERS
-// ========================================================
 function renderFacultyLayout() {
   const container = document.createElement('div');
   container.className = 'dashboard-layout';
@@ -1505,7 +1475,6 @@ function renderFacultyLayout() {
   mainArea.style.flexDirection = 'column';
   mainArea.style.overflowY = 'auto';
 
-  // Section Selector Bar
   const selectorBar = document.createElement('div');
   selectorBar.className = 'flex justify-between items-center';
   selectorBar.style.marginBottom = '1.5rem';
@@ -1579,7 +1548,6 @@ async function loadFacultySections(selectEl, subTabsEl, bodyEl) {
       loadFacultySectionDetails(bodyEl);
     };
 
-    // Build Sub Tabs
     subTabsEl.className = 'tab-container';
     subTabsEl.style.marginBottom = '1.5rem';
     subTabsEl.innerHTML = '';
@@ -1955,9 +1923,6 @@ function buildFacultyAnalyticsView() {
   return wrapper;
 }
 
-// ========================================================
-// CORE APP ROUTER GATEWAY
-// ========================================================
 function checkAuthAndRoute() {
   const root = document.getElementById('root');
   root.innerHTML = '';
@@ -1977,7 +1942,6 @@ function checkAuthAndRoute() {
   }
 }
 
-// Start app routing loop on load
 window.onload = checkAuthAndRoute;
 window.checkAuthAndRoute = checkAuthAndRoute;
 window.state = state;

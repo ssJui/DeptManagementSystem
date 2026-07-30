@@ -2,14 +2,9 @@ const db = require('../config/db');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-/**
- * Handles user login for Admins, Faculty, and Students
- * POST /api/auth/login
- */
 exports.login = async (req, res) => {
   const { email, password } = req.body;
 
-  // 1. Basic input validation
   if (!email || !password) {
     return res.status(400).json({ 
       message: 'Please provide both email and password.' 
@@ -17,18 +12,16 @@ exports.login = async (req, res) => {
   }
 
   try {
-    // 2. Query the users table for a matching email
+    
     const query = 'SELECT id, name, email, role, password_hash FROM users WHERE email = ?';
     const [users] = await db.query(query, [email]);
 
-    // 3. If no user is found, return a generic 401 unauthorized status
     if (users.length === 0) {
       return res.status(401).json({ message: 'Invalid email or password.' });
     }
 
     const user = users[0];
 
-    // 4. Verify the password (supporting both bcrypt and plain text fallback)
     let isMatch = false;
     if (user.password_hash.startsWith('$2a$') || user.password_hash.startsWith('$2b$')) {
       isMatch = await bcrypt.compare(password, user.password_hash);
@@ -40,7 +33,6 @@ exports.login = async (req, res) => {
       return res.status(401).json({ message: 'Invalid email or password.' });
     }
 
-    // 5. Build response token and payload based on user role
     const userPayload = {
       id: user.id,
       name: user.name,
@@ -54,7 +46,6 @@ exports.login = async (req, res) => {
       { expiresIn: '2h' }
     );
 
-    // 6. Return the data to the client
     return res.status(200).json({
       message: 'Login successful',
       token,

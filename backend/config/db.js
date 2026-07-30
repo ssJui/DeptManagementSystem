@@ -8,9 +8,8 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   waitForConnections: true,
-  connectionLimit: 10,     // Maximizes performance by keeping 10 active connections ready
-  queueLimit: 0            // Infinite queueing when connections are busy
+  connectionLimit: 10,     
+  queueLimit: 0            
 });
 
-// Export the pool directly
 module.exports = pool;

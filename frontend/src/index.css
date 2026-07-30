@@ -1,27 +1,23 @@
-/* ========================================================
-   UNIVERSAL SEMANTIC VARIABLES & THEME TOKENS
-   ======================================================== */
 :root {
-  --primary: #2563eb; /* blue-600 */
-  --primary-hover: #1d4ed8; /* blue-700 */
-  --primary-light: #eff6ff; /* blue-50 */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
 
-  --success: #059669; /* emerald-600 */
-  --success-hover: #047857; /* emerald-700 */
-  --success-light: #ecfdf5; /* emerald-50 */
+  --success: #059669;
+  --success-hover: #047857;
+  --success-light: #ecfdf5;
 
-  --warning: #d97706; /* amber-600 */
-  --warning-hover: #b45309; /* amber-700 */
-  --warning-light: #fef3c7; /* amber-50 */
+  --warning: #d97706;
+  --warning-hover: #b45309;
+  --warning-light: #fef3c7;
 
-  --danger: #dc2626; /* red-600 */
-  --danger-hover: #b91c1c; /* red-700 */
-  --danger-light: #fef2f2; /* red-50 */
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-light: #fef2f2;
 
   --indigo: #4f46e5;
   --indigo-light: #e0e7ff;
 
-  /* Slate Scale */
   --slate-50: #f8fafc;
   --slate-100: #f1f5f9;
   --slate-200: #e2e8f0;
@@ -34,7 +30,6 @@
   --slate-900: #0f172a;
   --slate-950: #070a13;
 
-  /* App Backgrounds & Defaults */
   --bg-main: #f8fafc;
   --text-main: #1e293b;
   --border-color: #cbd5e1;
@@ -47,10 +42,10 @@
   --shadow-xl:
     0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 
-  --radius-lg: 0.75rem; /* 12px */
-  --radius-xl: 1rem; /* 16px */
-  --radius-2xl: 1.5rem; /* 24px */
-  --radius-3xl: 2rem; /* 32px */
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
   --radius-full: 9999px;
 
   --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -58,9 +53,6 @@
     "Plus Jakarta Sans", "Outfit", system-ui, -apple-system, sans-serif;
 }
 
-/* ========================================================
-   GLOBAL RESETS & WRAPPERS
-   ======================================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -82,7 +74,6 @@ body {
   flex-direction: column;
 }
 
-/* Custom Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -103,9 +94,6 @@ body {
   color: var(--primary);
 }
 
-/* ========================================================
-   GRID, FLEX & LAYOUT CONTROLS
-   ======================================================== */
 .flex {
   display: flex;
 }
@@ -131,7 +119,6 @@ body {
   margin-top: 1.5rem;
 }
 
-/* Grid systems */
 .grid {
   display: grid;
   gap: 1.5rem;
@@ -145,9 +132,6 @@ body {
   }
 }
 
-/* ========================================================
-   LOGIN PORTAL COMPONENT
-   ======================================================== */
 .login-container {
   display: flex;
   align-items: center;
@@ -271,7 +255,6 @@ body {
   color: var(--slate-600);
 }
 
-/* Demo Credentials Hint Box */
 .demo-box {
   margin-top: 1.5rem;
   padding: 1rem;
@@ -293,9 +276,6 @@ body {
   border-radius: 4px;
 }
 
-/* ========================================================
-   BUTTONS
-   ======================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -354,9 +334,6 @@ body {
   color: white;
 }
 
-/* ========================================================
-   DASHBOARD LAYOUT (SHELL & SIDEBAR)
-   ======================================================== */
 .dashboard-layout {
   display: flex;
   height: 100vh;
@@ -365,7 +342,7 @@ body {
 }
 
 .sidebar {
-  width: 16rem; /* 256px */
+  width: 16rem;
   background-color: var(--slate-900);
   color: var(--slate-300);
   display: flex;
@@ -434,7 +411,6 @@ body {
   text-align: center;
 }
 
-/* Main content wrapper */
 .main-shell {
   flex: 1 1 0%;
   display: flex;
@@ -446,9 +422,6 @@ body {
   padding: 2rem;
 }
 
-/* ========================================================
-   TOPBAR HEADER NAVIGATION
-   ======================================================== */
 .topbar {
   background-color: white;
   border-b: 1px solid var(--slate-100);
@@ -482,9 +455,6 @@ body {
   letter-spacing: 0.05em;
 }
 
-/* ========================================================
-   CARDS & STATS GRID
-   ======================================================== */
 .card {
   background-color: white;
   border: 1px solid var(--slate-100);
@@ -550,9 +520,6 @@ body {
   margin-top: 0.75rem;
 }
 
-/* ========================================================
-   TABLES & CONTAINERS
-   ======================================================== */
 .table-wrapper {
   overflow-x: auto;
   width: 100%;
@@ -590,9 +557,6 @@ body {
   color: var(--slate-400);
 }
 
-/* ========================================================
-   MODALS OVERLAY & FORM INPUTS
-   ======================================================== */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -659,7 +623,6 @@ body {
   background-color: var(--slate-50);
 }
 
-/* Modal Inputs styling */
 .modal-form-label {
   display: block;
   font-size: 0.75rem;
@@ -686,9 +649,6 @@ body {
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 
-/* ========================================================
-   TAB SEGMENT NAVIGATION BUTTONS
-   ======================================================== */
 .tab-container {
   display: flex;
   background-color: rgba(226, 232, 240, 0.6);
@@ -718,9 +678,6 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
-/* ========================================================
-   BADGES & LETTER TAGS
-   ======================================================== */
 .badge {
   padding: 0.125rem 0.625rem;
   border-radius: 4px;
@@ -749,7 +706,6 @@ body {
   color: var(--primary);
 }
 
-/* Status dots */
 .status-dot-pulse {
   display: inline-block;
   position: relative;
@@ -761,7 +717,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-full);
-  background-color: #34d399; /* emerald-400 */
+  background-color: #34d399;
   animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
   opacity: 0.75;
 }
@@ -773,9 +729,6 @@ body {
   background-color: #10b981; /* emerald-500 */
 }
 
-/* ========================================================
-   CUSTOM CSS BAR CHARTS
-   ======================================================== */
 .chart-row {
   display: flex;
   align-items: center;
@@ -838,9 +791,6 @@ body {
   width: 6rem;
 }
 
-/* ========================================================
-   AMPLIFIED ANNOTATIONS AND ANIMATIONS
-   ======================================================== */
 @keyframes ping {
   75%,
   100% {
